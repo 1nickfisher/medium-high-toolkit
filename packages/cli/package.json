@@ -1,0 +1,23 @@
+{
+  "name": "@recibee/cli",
+  "version": "1.0.0",
+  "description": "Medium High recipe and grocery API client for Node.js and the command line",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "recibee": "./bin/recibee.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": "./src/client.mjs",
+  "private": true
+}

@@ -1,0 +1,39 @@
+{
+  "format": "reci-bee-export",
+  "version": 2,
+  "exportedAt": "2026-12-16T12:00:00Z",
+  "recipeCount": 2,
+  "recipes": [
+    {
+      "id": "example-1",
+      "title": "Lemon ricotta toast",
+      "description": "A quick breakfast with a little crunch.",
+      "yield": "2 servings",
+      "totalMinutes": 5,
+      "notes": "Add a few thyme leaves if you have them.",
+      "categories": ["Breakfast"],
+      "ingredients": [
+        { "quantity": 2, "unit": "slices", "name": "sourdough" },
+        { "quantity": 0.5, "unit": "cup", "name": "ricotta" },
+        { "quantity": 1, "unit": "tsp", "name": "lemon zest" }
+      ],
+      "steps": ["Toast the bread.", "Spread with ricotta and finish with lemon zest."],
+      "photos": []
+    },
+    {
+      "id": "example-2",
+      "title": "Cucumber ribbons",
+      "description": "",
+      "yield": "1 bowl",
+      "notes": "Serve cold.",
+      "categories": ["Sides"],
+      "ingredients": [
+        { "quantity": 1, "name": "cucumber", "preparation": "washed" },
+        { "quantity": 2, "unit": "tsp", "name": "rice vinegar" },
+        { "name": "salt", "preparation": "to taste" }
+      ],
+      "steps": ["Shave the cucumber into ribbons.", "Toss with vinegar and salt."],
+      "photos": []
+    }
+  ]
+}

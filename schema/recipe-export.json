@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Medium High portable recipe export",
+  "type": "object",
+  "required": ["format", "version", "exportedAt", "recipeCount", "recipes"],
+  "properties": {
+    "format": { "const": "reci-bee-export" },
+    "version": { "enum": [1, 2] },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "recipeCount": { "type": "integer", "minimum": 0 },
+    "recipes": { "type": "array", "items": { "$ref": "#/definitions/recipe" } }
+  },
+  "if": { "properties": { "version": { "const": 2 } } },
+  "then": { "properties": { "recipes": { "items": { "required": ["photos"] } } } },
+  "else": { "properties": { "recipes": { "items": { "not": { "required": ["photos"] } } } } },
+  "definitions": {
+    "optionalText": { "type": ["string", "null"] },
+    "minutes": { "type": ["integer", "null"] },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "ingredient": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "quantity": { "type": ["number", "null"] },
+        "unit": { "$ref": "#/definitions/optionalText" },
+        "preparation": { "$ref": "#/definitions/optionalText" }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mediaType", "data"],
+      "properties": {
+        "mediaType": { "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "data": { "type": "string", "minLength": 4, "contentEncoding": "base64", "pattern": "^[A-Za-z0-9+/]+={0,2}$" }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["id", "title", "description", "notes", "categories", "ingredients", "steps"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "sourceUrl": { "$ref": "#/definitions/optionalText" },
+        "yield": { "$ref": "#/definitions/optionalText" },
+        "prepMinutes": { "$ref": "#/definitions/minutes" },
+        "cookMinutes": { "$ref": "#/definitions/minutes" },
+        "totalMinutes": { "$ref": "#/definitions/minutes" },
+        "notes": { "type": "string" },
+        "categories": { "$ref": "#/definitions/strings" },
+        "ingredients": { "type": "array", "items": { "$ref": "#/definitions/ingredient" } },
+        "steps": { "$ref": "#/definitions/strings" },
+        "photos": { "type": "array", "items": { "$ref": "#/definitions/photo" } }
+      }
+    }
+  }
+}
